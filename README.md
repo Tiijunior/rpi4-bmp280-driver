@@ -10,7 +10,7 @@ Este repositório acompanha o artigo:
 ## O que o driver faz
 
 - Registra um `i2c_driver` e cria o dispositivo de caractere `/dev/bmp280`.
-- No `probe`, confere o ID do chip (`0x58`), faz o reset e lê os 24 bytes de calibração gravados na fábrica.
+- No `probe`, confere o ID do chip (`0x60`), faz o reset e lê os 24 bytes de calibração gravados na fábrica.
 - A cada leitura, dispara uma medição em modo *forced* (pressão x16, temperatura x2) e aplica a compensação do datasheet da Bosch usando apenas inteiros (o kernel não usa ponto flutuante).
 - Calcula a altitude pela atmosfera padrão (ISA), com ajuste do altímetro (QNH) configurável em tempo de execução.
 
@@ -117,7 +117,7 @@ A compensação foi conferida com os coeficientes de calibração e os valores b
 
 - A altitude só é confiável quando o QNH está ajustado. Como discutido no artigo, a pressão local e a pressão reduzida ao nível do mar são grandezas distintas, e diferenças entre a atmosfera real e a padrão geram divergências entre altitude indicada e altitude verdadeira.
 - A tabela ISA cobre de −500 m a 5000 m. Fora dessa faixa, a altitude é limitada aos extremos.
-- O driver aceita apenas o BMP280 (ID `0x58`). O BME280 (ID `0x60`) é recusado.
+- O driver aceita apenas o BMP280 (ID `0x60`). O BME280 (ID `0x58`) é recusado.
 - Projeto didático: não substitui um altímetro certificado.
 
 ## Compatibilidade de kernel
