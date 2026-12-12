@@ -149,18 +149,18 @@ static int bmp280_load_calib(struct bmp280 *bmp){
     ret = bmp280_read_regs(bmp->client, BMP280_REG_CALIB, d, sizeof(d));
     if(ret) return ret;
 
-	bmp280->cal.T1 = (u16)(d[1] << 8 | d[0]);
-	bmp280->cal.T2 = (s16)(d[3] << 8 | d[2]);
-	bmp280->cal.T3 = (s16)(d[5] << 8 | d[4]);
-	bmp280->cal.P1 = (u16)(d[7] << 8 | d[6]);
-	bmp280->cal.P2 = (s16)(d[9] << 8 | d[8]);
-	bmp280->cal.P3 = (s16)(d[11] << 8 | d[10]);
-	bmp280->cal.P4 = (s16)(d[13] << 8 | d[12]);
-	bmp280->cal.P5 = (s16)(d[15] << 8 | d[14]);
-	bmp280->cal.P6 = (s16)(d[17] << 8 | d[16]);
-	bmp280->cal.P7 = (s16)(d[19] << 8 | d[18]);
-	bmp280->cal.P8 = (s16)(d[21] << 8 | d[20]);
-	bmp280->cal.P9 = (s16)(d[23] << 8 | d[22]);
+	bmp->cal.T1 = (u16)(d[1] << 8 | d[0]);
+	bmp->cal.T2 = (s16)(d[3] << 8 | d[2]);
+	bmp->cal.T3 = (s16)(d[5] << 8 | d[4]);
+	bmp->cal.P1 = (u16)(d[7] << 8 | d[6]);
+	bmp->cal.P2 = (s16)(d[9] << 8 | d[8]);
+	bmp->cal.P3 = (s16)(d[11] << 8 | d[10]);
+	bmp->cal.P4 = (s16)(d[13] << 8 | d[12]);
+	bmp->cal.P5 = (s16)(d[15] << 8 | d[14]);
+	bmp->cal.P6 = (s16)(d[17] << 8 | d[16]);
+	bmp->cal.P7 = (s16)(d[19] << 8 | d[18]);
+	bmp->cal.P8 = (s16)(d[21] << 8 | d[20]);
+	bmp->cal.P9 = (s16)(d[23] << 8 | d[22]);
 	return 0;
 }
 
