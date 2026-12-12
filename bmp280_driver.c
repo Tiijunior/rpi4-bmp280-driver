@@ -334,7 +334,7 @@ static void bmp280_remove(struct i2c_client *client)
 }
 
 static const struct of_device_id bmp280_of_match[] = {
-	{ .compatible = "tna,bmp280" },
+	{ .compatible = "bmp280" },
 	{ }
 };
 MODULE_DEVICE_TABLE(of, bmp280_of_match);
