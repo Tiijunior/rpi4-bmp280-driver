@@ -100,7 +100,7 @@ O padrão é `101325` Pa (atmosfera padrão).
 | `i2c_transfer()` com mensagens combinadas (seção 2.4) | Leitura de registradores com 2 mensagens (escrita do endereço + leitura) |
 | Pressão local x pressão ajustada, atmosfera padrão (seção 2.6) | `bmp280_altitude()` e parâmetro `qnh_pa` |
 
-Sobre o subsistema IIO (seção 2.5): o artigo o apresenta como a infraestrutura do kernel para sensores de pressão e temperatura. Este driver expõe os dados por dispositivo de caractere, e não por IIO. O kernel já inclui um driver IIO para o BMP280, e por isso o overlay usa o `compatible` próprio `tna,bmp280`, para os dois não disputarem o mesmo sensor.
+Sobre o subsistema IIO (seção 2.5): o artigo o apresenta como a infraestrutura do kernel para sensores de pressão e temperatura. Este driver expõe os dados por dispositivo de caractere, e não por IIO. O kernel já inclui um driver IIO para o BMP280, e por isso o overlay usa o `compatible` próprio `bmp280`, para os dois não disputarem o mesmo sensor.
 
 ## Como funciona
 
