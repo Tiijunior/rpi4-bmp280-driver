@@ -20,7 +20,7 @@
 #define BMP280_REG_CTRL_MEAS    0xF4
 #define BMP280_REG__DATA        0xF7 /* press[3] + temp[3] */
 
-#define BMP280_CHIP_ID          0x58
+#define BMP280_CHIP_ID          0x60   /*ID do BMP280 usado foi 0x60*/
 #define BMP280_RESET_CMD        0xB6
 #define BMP280_STATUS_MEASURING BIT(3)  /* osrs_t x2(010) | osrs_p x16(101) | modo forced(01) */
 #define BMP280_CTRL_FORCED      0x55
