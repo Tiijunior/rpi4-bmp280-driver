@@ -149,18 +149,18 @@ static int bmp280_load_calib(struct bmp280 *bmp){
     ret = bmp280_read_regs(bmp->client, BMP280_REG_CALIB, d, sizeof(d));
     if(ret) return ret;
 
-	b->cal.T1 = (u16)(d[1] << 8 | d[0]);
-	b->cal.T2 = (s16)(d[3] << 8 | d[2]);
-	b->cal.T3 = (s16)(d[5] << 8 | d[4]);
-	b->cal.P1 = (u16)(d[7] << 8 | d[6]);
-	b->cal.P2 = (s16)(d[9] << 8 | d[8]);
-	b->cal.P3 = (s16)(d[11] << 8 | d[10]);
-	b->cal.P4 = (s16)(d[13] << 8 | d[12]);
-	b->cal.P5 = (s16)(d[15] << 8 | d[14]);
-	b->cal.P6 = (s16)(d[17] << 8 | d[16]);
-	b->cal.P7 = (s16)(d[19] << 8 | d[18]);
-	b->cal.P8 = (s16)(d[21] << 8 | d[20]);
-	b->cal.P9 = (s16)(d[23] << 8 | d[22]);
+	bmp280->cal.T1 = (u16)(d[1] << 8 | d[0]);
+	bmp280->cal.T2 = (s16)(d[3] << 8 | d[2]);
+	bmp280->cal.T3 = (s16)(d[5] << 8 | d[4]);
+	bmp280->cal.P1 = (u16)(d[7] << 8 | d[6]);
+	bmp280->cal.P2 = (s16)(d[9] << 8 | d[8]);
+	bmp280->cal.P3 = (s16)(d[11] << 8 | d[10]);
+	bmp280->cal.P4 = (s16)(d[13] << 8 | d[12]);
+	bmp280->cal.P5 = (s16)(d[15] << 8 | d[14]);
+	bmp280->cal.P6 = (s16)(d[17] << 8 | d[16]);
+	bmp280->cal.P7 = (s16)(d[19] << 8 | d[18]);
+	bmp280->cal.P8 = (s16)(d[21] << 8 | d[20]);
+	bmp280->cal.P9 = (s16)(d[23] << 8 | d[22]);
 	return 0;
 }
 
@@ -176,7 +176,7 @@ static int bmp280_measure(struct bmp280 *bmp, int *temp_c, u32 *press_pa){
 
     msleep(BMP280_MEAS_MS);
     for(i = 0; i < 5; i++){
-        ret = bmp280_red_regs(bmp->client, BMP280_REG_STATUS, &st, 1);
+        ret = bmp280_read_regs(bmp->client, BMP280_REG_STATUS, &st, 1);
         if(ret) return ret;
         if(!(st & BMP280_STATUS_MEASURING)) break;
         msleep(10);
