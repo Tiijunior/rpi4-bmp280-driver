@@ -156,4 +156,4 @@ O código foi escrito para o kernel **6.1**. Em kernels mais novos, estas APIs m
 
 ## Licença
 
-Código sob licença **GPL-2.0** (`SPDX-License-Identifier: GPL-2.0` e `MODULE_LICENSE("GPL")`). Adicione um arquivo `LICENSE` ao repositório.
+Código sob licença **GPL-2.0** (`SPDX-License-Identifier: GPL-2.0` e `MODULE_LICENSE("GPL")`).
