@@ -68,7 +68,7 @@ dmesg | tail
 cat /dev/bmp280
 ```
 
-O driver só executa o `probe` quando o overlay cria o nó `compatible = "tna,bmp280"` no Device Tree. Por isso a ordem entre `insmod` e `dtoverlay` não importa.
+O driver só executa o `probe` quando o overlay cria o nó `compatible = "bmp280"` no Device Tree. Por isso a ordem entre `insmod` e `dtoverlay` não importa.
 
 Para remover:
 
