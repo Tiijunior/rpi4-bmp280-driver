@@ -1,0 +1,20 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2711";
+
+	fragment@0 {
+		target = <&i2c1>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+
+			bmp280@76 {
+				compatible = "tna,bmp280";
+				reg = <0x76>;		/* SDO no GND = 0x76; SDO no 3,3 V = 0x77 */
+			};
+		};
+	};
+};
